@@ -1,11 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// Kehityksessä sovellus pyörii juuressa (/), tuotannossa se julkaistaan
-// alikansioon jaricode.fi/vainoai/. Ilman oikeaa base-polkua CSS- ja
-// JS-tiedostoja ei löytyisi julkaistulta sivulta.
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/vainoai/' : '/',
+// Sovellus on juuressa sekä kehityksessä että tuotannossa
+// (vainoai.jaricode.fi)
+export default defineConfig({
+  base: '/',
   plugins: [react()],
   server: {
     proxy: {
@@ -13,4 +12,4 @@ export default defineConfig(({ command }) => ({
       '/api': 'http://localhost:3001',
     },
   },
-}))
+})
